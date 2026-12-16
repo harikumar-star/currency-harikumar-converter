@@ -12,6 +12,7 @@
         <module name="Quiz-Applicaton" />
         <module name="CourseService" />
         <module name="eureka" />
+        <module name="Spring-Security" />
         <module name="StudentService" />
         <module name="Course-Teacher-Assignment" />
         <module name="Student" />
@@ -53,6 +54,7 @@
       <module name="PaymentService" options="-parameters" />
       <module name="Quiz-Applicaton" options="-parameters" />
       <module name="Spring-Batch" options="-parameters" />
+      <module name="Spring-Security" options="-parameters" />
       <module name="Student" options="-parameters" />
       <module name="StudentService" options="-parameters" />
       <module name="TeacherService" options="-parameters" />

@@ -1,5 +1,6 @@
 package com.crud.service;
 
+import com.crud.exception.UserAlreadyExistsException;
 import com.crud.model.User;
 import com.crud.repo.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,9 @@ public class UserService {
     private UserRepository repo;
 
     public User save(User user) {
+        if (repo.existsById(user.getId())) {
+            throw new UserAlreadyExistsException("User already exists with email: " + user.getEmail());
+        }
         return repo.save(user);
     }
 
@@ -24,18 +28,17 @@ public class UserService {
         return repo.findAll();
     }
 
-    public Optional<User> getUserById(int id)
-    {
+    public Optional<User> getUserById(int id) {
         return repo.findById(id);
     }
 
     public User updateUser(User user) {
         return repo.save(user);
     }
+
     public void deleteUser(Integer id) {
         repo.deleteById(id);
     }
-
 
 
 }

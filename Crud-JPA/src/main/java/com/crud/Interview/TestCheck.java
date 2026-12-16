@@ -2,6 +2,7 @@ package com.crud.Interview;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class TestCheck {
 
@@ -13,10 +14,20 @@ public class TestCheck {
         map.put(null, "ram");
         map.put("1", "pen");
 
-        for (Map.Entry<String, String> s : map.entrySet()) {
-            System.out.println(s.getKey() + "" + s.getValue());
+
+        //System.out.println(map);
+
+        CopyOnWriteArrayList<String> list =
+                new CopyOnWriteArrayList<>();
+
+        list.add("Apple");
+        list.add("Banana");
+
+        for (String item : list) {
+            list.add("Mango");
+            System.out.println(item);
         }
-        System.out.println(map);
+
 
 
     }
