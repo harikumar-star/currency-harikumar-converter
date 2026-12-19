@@ -24,7 +24,7 @@ public class BatchConfig {
     public FlatFileItemReader<Person> reader() {
         return new FlatFileItemReaderBuilder<Person>()
                 .name("personItemReader")
-                .resource(new ClassPathResource("data.csv"))
+                .resource(new ClassPathResource("my.csv"))
                 .delimited()
                 .names("id", "name", "age")
                 .linesToSkip(1)
@@ -69,8 +69,8 @@ public class BatchConfig {
                              JobCompletionNotificationListener listener) {
 
         return new JobBuilder("importUserJob", jobRepository)
-                .listener(listener)
                 .start(step1)
+                .listener(listener)
                 .build();
     }
 }

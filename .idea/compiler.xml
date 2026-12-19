@@ -16,6 +16,7 @@
         <module name="StudentService" />
         <module name="Course-Teacher-Assignment" />
         <module name="Student" />
+        <module name="Spring-Data" />
         <module name="EnrollMentService" />
         <module name="CurrencyConverter" />
         <module name="Expense-Tracker" />
@@ -54,6 +55,7 @@
       <module name="PaymentService" options="-parameters" />
       <module name="Quiz-Applicaton" options="-parameters" />
       <module name="Spring-Batch" options="-parameters" />
+      <module name="Spring-Data" options="-parameters" />
       <module name="Spring-Security" options="-parameters" />
       <module name="Student" options="-parameters" />
       <module name="StudentService" options="-parameters" />

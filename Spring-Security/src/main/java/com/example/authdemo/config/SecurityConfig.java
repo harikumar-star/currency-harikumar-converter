@@ -1,5 +1,6 @@
 package com.example.authdemo.config;
 
+import com.example.authdemo.security.CustomAccessDeniedHandler;
 import com.example.authdemo.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -21,6 +22,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
+    private final CustomAccessDeniedHandler accessDeniedHandler;
 
     @Bean
     SecurityFilterChain securityFilterChain(
@@ -37,8 +39,20 @@ public class SecurityConfig {
                         auth
                                 .requestMatchers("/auth/**")
                                 .permitAll()
+
+                                //Acces for admin role
+                                .requestMatchers("/admin/**")
+                                .hasRole("ADMIN")
+
+                                //Access for User role
+                                .requestMatchers("/user/**")
+                                .hasAnyRole("USER", "ADMIN")
                                 .anyRequest()
                                 .authenticated())
+
+                .exceptionHandling(exception -> exception
+                        .accessDeniedHandler(accessDeniedHandler)
+                )
 
                 .addFilterBefore(
                         jwtFilter,
